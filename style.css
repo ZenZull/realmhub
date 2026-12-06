@@ -72,3 +72,10 @@ footer strong{color:#fff;letter-spacing:.06em}
   .card-art{max-height:none}
   body{font-size:18px}
 }
+/* Shop page */
+.page-head{padding-bottom:0}
+.page-head h1{font-size:clamp(2.7rem,6vw,4.6rem);line-height:.98;margin:.3rem 0 .8rem}
+.page-head h1 em{font-style:normal;color:var(--red)}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:3rem 1.5rem;text-align:center;background:var(--bg2)}
+.empty h3{margin:.2rem 0 .5rem;font-size:1.5rem}
+.empty p{color:var(--muted);margin:.2rem auto;max-width:34rem}
