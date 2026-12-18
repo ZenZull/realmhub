@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfall · Xezu Studios</title>
+<meta name="description" content="Meet Lumi, Yuki and Faye in Starfall, a self-playing fantasy MMORPG from Xezu Studios for PC and Android.">
+<meta property="og:image" content="https://zenzull.github.io/realmhub/starfall/assets/sunveil.png">
+<link rel="stylesheet" href="sky.css"></head>
+<body id="top">
+<header><a class="brand" href="../">✧ &nbsp; XEZU STUDIOS</a><nav><a href="#party">Characters</a><a href="#world">World</a><a href="#play">How to play</a></nav></header>
+<main>
+<section class="hero">
+<img src="assets/sunveil.png" alt="Lumi, Yuki and Faye laughing as feathers fly across their dorm">
+<div class="intro"><small>✦ &nbsp; A self-playing MMORPG</small>
+<h1>Starfall</h1><h2>Greetings, Starlings!</h2>
+<p>Lumi wants one more slice of pie. Yuki wants to raid a tomb. Faye just threw the first pillow. Welcome to your party.</p>
+<a class="cta" href="#world">Explore Sunveil &nbsp; ↓</a></div></section>
+<section id="party"><small>Your first party</small><h2>Meet your roommates</h2>
+<div class="trio">
+<article><div class="portrait lumi"></div><h3>Lumi</h3><small>Mage</small><p>Look for the blue hat on the trail. A slice of apple pie puts a little more power behind her Frost Star.</p></article>
+<article><div class="portrait yuki"></div><h3>Yuki</h3><small>Rogue</small><p>Quick with a pair of daggers and quicker with a pillow. Save a jar of festival jam for her before a long expedition.</p></article>
+<article><div class="portrait faye"></div><h3>Faye</h3><small>Ranger</small><p>Faye spots the slimes by the falls first. A fresh garden salad helps her keep firing when everyone else needs a break.</p></article>
+</div></section>
+<section id="world"><small>Inside the game</small><h2>From the dorm to the ruins</h2>
+<div class="tour"><figure><img id="scene" src="assets/Start-Dorm.png" alt="The party in Sunveil Dorm"></figure><div>
+<details open><summary>Sunveil Dorm</summary><p>Pull up a chair. Your party cooks, chats, watches TV and looks after tired friends. Drag someone to bed or help with dinner.</p></details>
+<details><summary>Venture</summary><p>Follow the trail through Ember Vale and Frostpine. Your heroes choose their gear and fight on their own. Suggest a skill in chat and see if they listen.</p></details>
+<details><summary>Starling Farm</summary><p>Grow wheat, apples and moonberries. Trade ingredients with other Starlings for Crop Coin and watch your heroes cook their favorite dishes.</p></details>
+<details><summary>Town Plaza</summary><p>Meet friends by the fountain, visit the market or walk to the Adventurer’s Guild for an event. Join a guild to take on rivals together.</p></details>
+</div></div></section>
+<section id="play"><small>PC &amp; Android · In development</small><h2>How to play</h2>
+<p>Starfall currently runs on a private game server. Starlings with access can play together on PC and Android. Use Account → Link devices to bring your progress along.</p>
+<p>Start with Lumi, Yuki and Faye. Under Heroes, choose a party to keep together or let the lineup rotate after bosses. Spend 300 Neta for a common summon or one Genta for a guaranteed rare. You earn one Genta per connected hour.</p>
+<a class="cta" href="../#projects">More from Xezu Studios &nbsp; ↗</a></section>
+</main><footer>© Xezu Studios <a href="#top">Back to top ↑</a></footer>
+<script>
+const stops=document.querySelectorAll('details'),scene=document.querySelector('#scene')
+stops.forEach((stop,i)=>stop.querySelector('summary').addEventListener('click',e=>{
+ e.preventDefault()
+ stops.forEach(s=>s.open=s===stop)
+ scene.src='assets/'+['Start-Dorm','Start-Venture','Farm-Garden','Plaza-Town'][i]+'.png'
+ scene.alt=stop.querySelector('summary').textContent+' gameplay'
+}))
+</script></body></html>
