@@ -18,8 +18,8 @@ p{color:#d1d4e9;margin:14px 0 24px}.intro p{max-width:min(27vw,390px);font-size:
 .cta:hover{background:#fff2cc;color:#201a38}
 section[id]{width:min(1160px,88vw);margin:auto;padding:80px 0;text-align:center;border-bottom:1px solid #ffd59938}
 .trio,.tour{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:45px}
-.portrait{width:150px;aspect-ratio:1;margin:auto;background:url(assets/sunveil.png) no-repeat;background-size:520%;border-radius:50%;border:3px solid #ffd599;outline:1px solid #ffd59966;outline-offset:6px}
-.lumi{background-position:34% 58%}.yuki{background-position:68% 19%}.faye{background-position:93% 58%}
+.portrait{width:150px;aspect-ratio:1;margin:auto;background:url(assets/adventurers.png) no-repeat;background-size:300% 100%;border-radius:50%;border:3px solid #ffd599;outline:1px solid #ffd59966;outline-offset:6px}
+.lumi{background-position:left}.yuki{background-position:center}.faye{background-position:right}
 h3{font-size:36px;margin:28px 0 4px}
 .tour{grid-template-columns:1.65fr 1fr;text-align:left;align-items:center}
 figure{margin:0}figure img{width:100%;display:block;border-radius:16px;box-shadow:0 20px 40px #08091999}
@@ -35,4 +35,15 @@ section[id]{padding:55px 0}.trio,.tour{grid-template-columns:1fr;gap:26px;margin
 article p{max-width:390px;margin-inline:auto}header{padding:17px 4vw}.brand,nav{font-size:11px;letter-spacing:.03em}
 }
 @media(max-width:380px){nav a:last-child{display:none}}
+.actions,.bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.actions a{font:600 14px system-ui;text-shadow:0 1px 5px #0a1026}
+button{font-family:inherit;cursor:pointer;border:0}.actions button span{margin-right:7px}
+#cinema{width:min(960px,94vw);max-height:96dvh;padding:0;background:#10162e;color:#fff3dd;border:1px solid #ffd59960;border-radius:16px}
+#cinema::backdrop{background:#070820dd}
+.bar{justify-content:space-between;padding:5px 16px 5px 20px;gap:0}
+#dismiss{background:none;color:inherit;font-size:28px;width:42px;height:44px}
+video{width:100%;display:block;aspect-ratio:16/9;max-height:calc(95dvh - 132px);background:#070818}
+#description{font-size:14px;margin:12px 20px 16px}
+@media(max-width:850px){.actions{justify-content:center;gap:14px}.actions button{padding:13px 16px}.actions a{font-size:13px}}
+@media(max-height:480px){#description{display:none}video{max-height:calc(94dvh - 55px)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

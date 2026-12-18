@@ -3,7 +3,7 @@
 <title>Starfall · Xezu Studios</title>
 <meta name="description" content="Meet Lumi, Yuki and Faye in Starfall, a self-playing fantasy MMORPG from Xezu Studios for PC and Android.">
 <meta property="og:image" content="https://zenzull.github.io/realmhub/starfall/assets/sunveil.png">
-<link rel="stylesheet" href="sky.css"></head>
+<link rel="stylesheet" href="sky.css?v=trailer1"></head>
 <body id="top">
 <header><a class="brand" href="../">✧ &nbsp; XEZU STUDIOS</a><nav><a href="#party">Characters</a><a href="#world">World</a><a href="#play">How to play</a></nav></header>
 <main>
@@ -12,7 +12,7 @@
 <div class="intro"><small>✦ &nbsp; A self-playing MMORPG</small>
 <h1>Starfall</h1><h2>Greetings, Starlings!</h2>
 <p>Lumi wants one more slice of pie. Yuki wants to raid a tomb. Faye just threw the first pillow. Welcome to your party.</p>
-<a class="cta" href="#world">Explore Sunveil &nbsp; ↓</a></div></section>
+<div class="actions"><button class="cta" id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch trailer</button><a href="#world">Explore Sunveil ↓</a></div></div></section>
 <section id="party"><small>Your first party</small><h2>Meet your roommates</h2>
 <div class="trio">
 <article><div class="portrait lumi"></div><h3>Lumi</h3><small>Mage</small><p>Look for the blue hat on the trail. A slice of apple pie puts a little more power behind her Frost Star.</p></article>
@@ -31,7 +31,21 @@
 <p>Start with Lumi, Yuki and Faye. Under Heroes, choose a party to keep together or let the lineup rotate after bosses. Spend 300 Neta for a common summon or one Genta for a guaranteed rare. You earn one Genta per connected hour.</p>
 <a class="cta" href="../#projects">More from Xezu Studios &nbsp; ↗</a></section>
 </main><footer>© Xezu Studios <a href="#top">Back to top ↑</a></footer>
+<dialog id="cinema" aria-labelledby="film-name">
+<div class="bar"><strong id="film-name">Starfall · Greetings, Starlings!</strong><button type="button" id="dismiss" aria-label="Close trailer">×</button></div>
+<video controls playsinline preload="none" poster="assets/trailer-cover.jpg" aria-label="Starfall gameplay trailer" aria-describedby="description" src="assets/starfall.mp4"><a href="assets/starfall.mp4">Download the trailer</a></video>
+<p id="description">Lumi, Yuki and Faye wake up in Sunveil, tend the farm and take on the Moss Guardian. The pillow fight was animated for this trailer.</p>
+</dialog>
 <script>
+const cinema=document.getElementById('cinema'),film=cinema.querySelector('video')
+document.getElementById('watch').onclick=()=>{
+ cinema.showModal()
+ film.play().catch(()=>{})
+}
+document.getElementById('dismiss').onclick=()=>cinema.close()
+cinema.onclose=()=>film.pause()
+cinema.onclick=e=>{if(e.target===cinema)cinema.close()}
+
 const stops=document.querySelectorAll('details'),scene=document.querySelector('#scene')
 stops.forEach((stop,i)=>stop.querySelector('summary').addEventListener('click',e=>{
  e.preventDefault()
