@@ -3,7 +3,7 @@
 <title>Starfall · Xezu Studios</title>
 <meta name="description" content="Meet Lumi, Yuki and Faye in Starfall, a self-playing fantasy MMORPG from Xezu Studios for PC and Android.">
 <meta property="og:image" content="https://zenzull.github.io/realmhub/starfall/assets/sunveil.png">
-<link rel="stylesheet" href="sky.css?v=trailer1"></head>
+<link rel="stylesheet" href="sky.css?v=frostbell1"></head>
 <body id="top">
 <header><a class="brand" href="../">✧ &nbsp; XEZU STUDIOS</a><nav><a href="#party">Characters</a><a href="#world">World</a><a href="#play">How to play</a></nav></header>
 <main>
@@ -12,7 +12,22 @@
 <div class="intro"><small>✦ &nbsp; A self-playing MMORPG</small>
 <h1>Starfall</h1><h2>Greetings, Starlings!</h2>
 <p>Lumi wants one more slice of pie. Yuki wants to raid a tomb. Faye just threw the first pillow. Welcome to your party.</p>
-<div class="actions"><button class="cta" id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch trailer</button><a href="#world">Explore Sunveil ↓</a></div></div></section>
+<div class="actions"><button class="cta" id="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch trailer</button><a href="#christmas" class="snowInvite">❄ A Starlit Christmas ↓</a></div></div></section>
+<section id="christmas" aria-labelledby="winter-title">
+<small>❄　Starfall’s first event　·　A Starlit Christmas</small>
+<h2 id="winter-title">Stop Hell Claws from ruining Christmas!</h2>
+<div class="snowStory"><div class="snowGallery">
+<img id="winterScene" width="1280" height="720" src="assets/Frostbell-Freeze.png" alt="Hell Claws freezes Faye, Yuki and Lumi in his clockwork workshop">
+<div class="winterChoices" aria-label="Choose a gameplay screenshot">
+<button aria-pressed="true" data-view="Freeze">Hell Claws</button>
+<button aria-pressed="false" data-view="Market">Frostbell Village</button>
+<button aria-pressed="false" data-view="Dorm">Christmas dorm</button></div></div>
+<div><small>Frostbell Village</small><h3>“THAT IS NOT SANTA!”</h3>
+<p>Lumi’s right. Those red claws are mechanical. Your Luminaries will fight their way past seven holiday troublemakers to reach the workshop. When the gears start turning, watch out for Silent Night.</p>
+<p>Defeat Hell Claws to take home his claw skin, a plushie, a trophy, a tiny clockwork companion and the <strong>Christmas Survivor</strong> title.</p></div></div>
+<ol class="giftTrail"><li><small>3 min · 25 stars</small>Holiday recipes</li><li><small>6 min · 50 stars</small>Dorm furniture</li><li><small>10 min · 75 stars</small>Holly antlers</li><li><small>15 min · 100 stars</small>Outfits, hair &amp; weapon skins</li></ol>
+<p class="howSnow">Open <strong>❄ Christmas</strong> in Starfall, register and enter Frostbell Village. Register with a guild to help unlock shared decorations. Time in the event adds up across sessions, even when you lose. The gifts are yours to keep.</p>
+</section>
 <section id="party"><small>Your first party</small><h2>Meet your roommates</h2>
 <div class="trio">
 <article><div class="portrait lumi"></div><h3>Lumi</h3><small>Mage</small><p>Look for the blue hat on the trail. A slice of apple pie puts a little more power behind her Frost Star.</p></article>
@@ -37,6 +52,12 @@
 <p id="description">Lumi, Yuki and Faye wake up in Sunveil, tend the farm and take on the Moss Guardian. The pillow fight was animated for this trailer.</p>
 </dialog>
 <script>
+const winterImg=document.getElementById('winterScene'),winterAlt={Freeze:winterImg.alt,Market:'The party faces a Gingerbread Berserker on the snowy market street',Dorm:'Sunveil Dorm decorated with stockings, gifts and a Christmas tree'}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+ for(const tab of document.querySelectorAll('[data-view]'))tab.setAttribute('aria-pressed',String(tab===b))
+ winterImg.src='assets/Frostbell-'+b.dataset.view+'.png'
+ winterImg.alt=winterAlt[b.dataset.view]
+}
 const cinema=document.getElementById('cinema'),film=cinema.querySelector('video')
 document.getElementById('watch').onclick=()=>{
  cinema.showModal()

@@ -46,4 +46,22 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:calc(95dvh - 132px);
 #description{font-size:14px;margin:12px 20px 16px}
 @media(max-width:850px){.actions{justify-content:center;gap:14px}.actions button{padding:13px 16px}.actions a{font-size:13px}}
 @media(max-height:480px){#description{display:none}video{max-height:calc(94dvh - 55px)}}
+.actions .snowInvite{color:#ffe3ad;padding:10px 0;border-bottom:1px solid #ffcf7e88}
+#christmas{position:relative;isolation:isolate}
+#christmas:before{content:"";position:absolute;inset:0 calc((100% - 99vw)/2);z-index:-1;background:radial-gradient(ellipse at 20% 28%,#1b4658,transparent 64%),linear-gradient(#101b33,#101329)}
+#christmas h2{font-size:clamp(34px,3.65vw,58px);text-wrap:balance}
+.snowStory{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;text-align:left;gap:4%;margin:38px 0}
+.snowStory h3{margin:12px 0;font-size:clamp(24px,2.15vw,37px);text-wrap:balance}
+.snowStory p{font-size:16px;margin:15px 0}
+.snowStory strong,.howSnow strong{color:#ffe1a7}
+#winterScene{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e5c38b99;box-shadow:0 16px 40px #050a1c88}
+.winterChoices{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.winterChoices button{padding:9px 14px;background:#182444;border-radius:22px;color:#ffefd4;border:1px solid #e7bc714d;font-size:14px}
+.winterChoices button[aria-pressed=true]{background:#ffdb9b;color:#261d35}
+.giftTrail{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:45px 0 32px;gap:8px}
+.giftTrail li{font:21px Georgia;border-top:1px solid #ddb87c;position:relative;padding-top:24px}
+.giftTrail li:before{content:'✦';position:absolute;color:#ffda90;left:50%;top:0;transform:translate(-50%,-54%);text-shadow:0 0 14px #ffc35c}
+.giftTrail small{display:block;margin-bottom:9px;font-size:11px}
+.howSnow{max-width:755px;margin:0 auto}
+@media(max-width:850px){.snowStory{display:block}.snowGallery{margin-bottom:28px}.giftTrail{grid-template-columns:1fr 1fr;row-gap:32px}.giftTrail li{font-size:18px}.winterChoices button{font-size:12px;padding:9px}.winterChoices{gap:4px}.snowStory h3{font-size:27px}.snowInvite{background:#131433b5;border-radius:12px;padding:10px!important}.giftTrail small{letter-spacing:.07em}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
