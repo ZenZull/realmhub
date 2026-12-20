@@ -1,6 +1,6 @@
 // Public addresses only. Leave blank during LAN testing. Funding totals are verified manually.
 (()=>{
- const host='', region='', supportURL=document.getElementById('donate').href, raised=null, goal=50, asOf=''
+ const host='https://starfall.107-170-53-6.sslip.io', region='', supportURL=document.getElementById('donate').href, raised=null, goal=50, asOf=''
  const byId=id=>document.getElementById(id)
  const secure=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
  const share=byId('shareKingdom')
@@ -29,7 +29,7 @@
  }
  if(!secure(host))return
  byId('region').textContent=region||'Starfall Kingdom'
- byId('accessText').textContent='PC and Android share one realm. Use Account → Link devices to bring your progress along.'
+ byId('accessText').textContent='Starfall is in Open Beta. Anyone can play: open the game, choose Register at the Guild and pick a name and password. PC and Android share one realm. Use Account → Link devices to bring your progress along.'
  const link=byId('launch'),status=byId('availability')
  link.href=host
  async function update(){
@@ -41,7 +41,7 @@
    status.textContent=status.dataset.state=s.maintenance?'Paused':s.state
    byId('population').textContent=s.players+' / '+s.capacity
    byId('waiting').textContent=s.waiting+' waiting'
-   byId('version').textContent='Alpha '+s.version
+   byId('version').textContent='Open Beta '+s.version
    byId('realmNote').textContent=(s.maintenance?'Maintenance · New arrivals are paused. ':'')+'Last checked at '+new Date().toLocaleTimeString()
    link.hidden=s.maintenance
    link.textContent=s.state==='Queueing'?'Join the queue':'Play Starfall'
