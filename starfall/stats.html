@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stats & Growth · Starfall · Xezu Studios</title>
+<meta name="description" content="How Starfall Luminaries level up, how damage and defense are calculated, and how equipment works.">
+<link rel="stylesheet" href="sky.css?v=beta1">
+<style>
+.legal{width:min(780px,88vw);margin:auto;padding:64px 0 80px}
+.legal h1{font:normal clamp(40px,5vw,64px)/1.1 Georgia,serif;letter-spacing:0;margin:10px 0 6px;text-shadow:none}
+.legal h2{font:normal 28px/1.2 Georgia,serif;margin:44px 0 10px;color:#ffd599}
+.legal p,.legal li{color:#d1d4e9}.legal p{margin:10px 0 14px}
+.legal ul{padding-left:22px;margin:8px 0 16px}.legal li{margin:6px 0}
+.legal a{color:#ffd599;text-decoration:underline}
+.legal .lead{font-size:18px;color:#fff3dd}
+.legal table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #ffffff22}
+.legal th{color:#ffd599;font-weight:600}
+@media(max-width:700px){.legal table,.legal tr,.legal td,.legal th{display:block}.legal tr{border-bottom:1px solid #ffffff22;padding:8px 0}.legal th{display:none}.legal td{border:0;padding:2px 0}.legal td:first-child{font-weight:600;color:#fff3dd}}
+</style><style>
+.legal{width:min(980px,90vw)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.toc a{background:#1b2146;border:1px solid #ffffff22;border-radius:20px;padding:5px 13px;font-size:14px;text-decoration:none}
+.box{background:#141a38;border:1px solid #ffffff1f;border-radius:16px;padding:14px 18px;margin:14px 0}
+.formula{background:#0f1430;border:1px solid #ffd59955;border-radius:12px;padding:12px 16px;font:15px/1.6 ui-monospace,Consolas,monospace;color:#fff3dd;overflow-x:auto}
+.tip{border-left:3px solid #ffcf88;padding:4px 0 4px 14px;color:#dfe3f5}
+table{width:100%}
+td:first-child{white-space:nowrap}
+</style><style>.legalFoot{flex-direction:column;gap:14px;text-align:center}.fineprint p{margin:6px 0;color:#c6cbe2;font-size:13px}.fineprint .links a{color:#ffd599}.fineprint .links{font-size:15px}</style></head>
+<body id="top">
+<header><a class="brand" href="../">✧ &nbsp; XEZU STUDIOS</a><nav><a href="./">Starfall</a><a href="luminaries.html">Luminaries</a><a href="stats.html">Stats</a><a href="events.html">Events</a><a href="notes.html">Design Notes</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav></header>
+<main class="legal">
+<small>Starfall · Stats</small>
+<h1>Stats &amp; Growth</h1>
+<p class="lead">How your Luminaries grow, how damage is worked out, and what equipment does. Every number here comes straight from the game.</p>
+<div class="toc"><a href="#needs">Needs</a><a href="#growth">Levels</a><a href="#damage">Damage</a><a href="#skills">Skills</a><a href="#defense">Defense</a><a href="#gear">Equipment</a><a href="#loot">Drops</a><a href="#boosts">Boosts</a><a href="#enemies">Enemies</a></div>
+
+<h2 id="needs">A Luminary’s needs</h2>
+<table><thead><tr><th>Stat</th><th>Range</th><th>What it does</th></tr></thead><tbody><tr><td>HP</td><td>0–100</td><td>At 0 she’s knocked out and spends 7 minutes in the hospital (25 Neta). She comes back with 30–80 HP, depending on what hit her.</td></tr><tr><td>Hunger</td><td>0–100</td><td>Drops by 2 every time she attacks. Below 10, the party heads home to eat.</td></tr><tr><td>Stamina</td><td>0–100</td><td>Drops by 3 every attack and 12 more for an ultimate. Below 10, the party heads home to rest. Beds refill it faster.</td></tr><tr><td>Mood</td><td>0–100</td><td>Drops a little when she’s hit and when a friend is knocked out. Together with hunger and stamina, it decides how often she agrees when you ask for something. It doesn’t change damage.</td></tr></tbody></table>
+<p class="tip">At home, Luminaries regain 5 HP a second, plus hunger and stamina. While anyone is in the hospital, chores pile up and everyone’s mood slowly drops, so clean the dorm.</p>
+
+<h2 id="growth">Levels &amp; growth</h2>
+<p>Every defeated enemy gives each Luminary who isn’t in the hospital <b>20 XP</b>. A trail boss gives <b>60 XP</b>. Every <b>100 XP</b> is a level. Each level gives her:</p>
+<ul>
+<li><b>+1 Power</b>, which is worth +2 damage on every hit.</li>
+<li><b>+1 Weapon rank or +1 Armor rank.</b> She picks armor when she’s been taking a beating (HP under 56) or when her weapon is already ahead. Weapon rank is worth +3 damage. Armor rank blocks 1 damage per hit.</li>
+<li><b>+1 level on her lowest-level piece of gear.</b></li>
+<li><b>+20 HP</b> straight away.</li>
+<li><b>A skill change</b> (see <a href="#skills">Skills</a>).</li>
+</ul>
+<p>A summoned Luminary joins at your current stage’s level, with matching weapon and armor ranks, so she can keep up with your party at once.</p>
+<div class="box"><b>Duplicates.</b> Summoning a Luminary you already have adds <b>+1 damage</b> to every hit she makes, per extra copy. It’s small on purpose. Your real bond with her grows through <a href="luminaries.html">trust</a>.</div>
+
+<h2 id="damage">How damage works</h2>
+<p>Luminaries take turns attacking, one hit per second, so in a party of three each one swings about every 3 seconds.</p>
+<div class="formula">Hit = (14 + Weapon rank × 3 + Power × 2 + Copies + random 0–9)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× 1.4 if she’s Rare<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× ultimate bonus (3 or 3.5)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× 1.12 for a Celestial Bond duo<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Weapon gear bonus × 2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× 1.2 with a strike meal<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× 1.5 on a critical hit</div>
+<table><thead><tr><th>Part</th><th>Where it comes from</th></tr></thead><tbody><tr><td>Weapon rank</td><td>Levels (her “Blade +N”, “Staff +N” and so on).</td></tr><tr><td>Power</td><td>+1 every level.</td></tr><tr><td>Copies</td><td>1, plus 1 for each duplicate summon.</td></tr><tr><td>Rare</td><td>Sol, Nova, Elara and Yuki hit 40% harder.</td></tr><tr><td>Weapon gear bonus</td><td>Your Weapon slot’s value, plus a quarter of your Gloves and Charm values combined.</td></tr><tr><td>Critical hit</td><td>3% base chance, plus your Charm’s value, up to 30%. A crit hits 50% harder.</td></tr></tbody></table>
+<p class="tip">Example: a level 10 Common with Weapon rank 6, Power 10 and no duplicates hits for 14 + 18 + 20 + 1 copy = 53, plus 0–9, so 53–62 before gear and boosts. The same Luminary if she were Rare would hit for 74–87.</p>
+<p>For 90 seconds after a party member is knocked out, the others are shaken and deal 10% less damage.</p>
+
+<h2 id="skills">Skills &amp; ultimates</h2>
+<table><thead><tr><th>Class</th><th>Weapon</th><th>Signature skill</th><th>Advanced skill</th></tr></thead><tbody><tr><td>Knight</td><td>Sword</td><td>Rose Slash</td><td>Solar Edge</td></tr><tr><td>Mage</td><td>Staff</td><td>Frost Star</td><td>Ice Bloom</td></tr><tr><td>Ranger</td><td>Bow</td><td>Windshot</td><td>Gale Volley</td></tr><tr><td>Rogue</td><td>Daggers</td><td>Night Fang</td><td>Shadow Step</td></tr></tbody></table>
+<ul>
+<li>An ultimate fires on its own when it’s ready and she has more than 20 stamina. Then it needs a 22-second cooldown.</li>
+<li>Her signature skill hits for <b>×3</b>. Her advanced skill hits for <b>×3.5</b>.</li>
+<li>She learns her advanced skill on even-numbered levels, as long as she’s fed (hunger 45+) and rested (stamina 40+). Otherwise she uses her signature skill.</li>
+<li><b>Celestial Bond:</b> if she and another fighter both have 30+ trust, they strike together for +12% on the ultimate.</li>
+</ul>
+
+<h2 id="defense">Taking damage</h2>
+<p>Every 3 seconds, enemies hit one random fighter.</p>
+<div class="formula">Damage taken = 10 (17 against a boss) − Armor rank − Armor gear bonus<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;× 0.75 with a guard meal<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(always at least 2)</div>
+<p>Your <b>Armor gear bonus</b> is your Armor slot’s value plus a sixth of your Headgear, Boots and Cape values combined. When anyone drops below 36 HP, the party uses a sunleaf to heal her for 32 HP, if you have any.</p>
+
+<h2 id="gear">Equipment</h2>
+<p>Every Luminary has 7 gear slots. Each piece has a <b>grade</b> and a <b>level</b>, which together give its <b>value</b>:</p>
+<div class="formula">Value = grade value + (item level − 1) ÷ 4, rounded down</div>
+<table><thead><tr><th>Grade</th><th>Value</th><th>Drop chance</th></tr></thead><tbody><tr><td>Commoner</td><td>0</td><td>7%</td></tr><tr><td>Adventurer</td><td>1</td><td>24%</td></tr><tr><td>Fine</td><td>2</td><td>31%</td></tr><tr><td>Great</td><td>4</td><td>23%</td></tr><tr><td>Awesome</td><td>7</td><td>10.5%</td></tr><tr><td>Epic</td><td>11</td><td>3.9%</td></tr><tr><td>Legendary</td><td>17</td><td>0.6%</td></tr></tbody></table>
+<table><thead><tr><th>Slot</th><th>What it helps</th></tr></thead><tbody><tr><td>Weapon</td><td>Full value goes to the weapon gear bonus (+2 damage per point).</td></tr><tr><td>Gloves</td><td>A quarter of it goes to the weapon gear bonus, shared with Charm.</td></tr><tr><td>Charm</td><td>+1% crit chance per point, and a quarter to the weapon gear bonus, shared with Gloves.</td></tr><tr><td>Armor</td><td>Full value blocks damage, 1 per point.</td></tr><tr><td>Headgear, Boots, Cape</td><td>Together, a sixth of their values blocks damage.</td></tr></tbody></table>
+<p class="tip">Gear only changes stats. Outfits from the Boutique and events are cosmetic and never change them.</p>
+
+<h2 id="loot">Drops &amp; upgrades</h2>
+<ul>
+<li>Each defeated enemy has a 42% chance to drop gear. A trail boss always drops one, and gathering sunleaf has an 18% chance.</li>
+<li>Dropped gear is item level = your stage ÷ 7, rounded up.</li>
+<li>If it’s better than what she wears in that slot, she equips it. If not, she salvages it for sunleaf (1 for Commoner, up to 7 for Legendary), and her lowest-level piece goes up a level.</li>
+<li>After each gathering stop, one party member also levels up her lowest piece.</li>
+<li>Forbidden Tomb rewards are always Epic or better, and hunt targets can drop Legendary.</li>
+</ul>
+
+<h2 id="boosts">Boosts</h2>
+<table><thead><tr><th>Boost</th><th>Effect</th><th>How long</th></tr></thead><tbody><tr><td>Favorite dish · strike</td><td>+20% damage</td><td>5 minutes</td></tr><tr><td>Favorite dish · guard</td><td>−25% damage taken</td><td>5 minutes</td></tr><tr><td>Favorite dish · energy</td><td>Uses 2 stamina per attack instead of 3</td><td>5 minutes</td></tr><tr><td>Shop goods</td><td>The same three effects, and they refill hunger or stamina</td><td>3 or 6 minutes</td></tr><tr><td>Frost Ward (guild, event)</td><td>Hell Claws deals half damage, and the party slowly heals</td><td>30 minutes</td></tr></tbody></table>
+<p>Each Luminary’s favorite dish is on the <a href="luminaries.html">Luminaries</a> page.</p>
+
+<h2 id="enemies">Enemies</h2>
+<p>Each trail has two enemies and a boss. Enemy HP grows by 14% of its starting value every stage:</p>
+<div class="formula">Enemy HP = 420 × (1 + 0.14 × (stage − 1))<br>Boss HP &nbsp;= 800 × (1 + 0.14 × (stage − 1))</div>
+<p>Defeating an enemy pays 60 Neta, and a boss pays 180. Beating the boss moves you to the next stage. The Forbidden Tomb and events use their own rules, explained on the <a href="events.html">Events</a> page and in game.</p>
+</main><footer class="legalFoot"><div class="fineprint">
+<p class="links"><a href="luminaries.html">Luminaries</a> | <a href="stats.html">Stats</a> | <a href="events.html">Events</a> | <a href="notes.html">Design Notes</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="support.html">Help &amp; Support</a> | <a href="mailto:xezustudios@proton.me">Contact Us</a></p>
+<p>Copyright © 2026 Xezu Studios. Starfall and all of its characters belong to Xezu Studios. All rights reserved.</p>
+</div><a href="#top">Back to top ↑</a></footer>
+</body></html>
