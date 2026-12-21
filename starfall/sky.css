@@ -98,3 +98,14 @@ footer{gap:16px}
 .actions .cta+.snowInvite{margin-left:14px}
 @media(max-width:850px){#news .newsGrid{grid-template-columns:1fr}}
 .actions .cta{text-shadow:none}
+/* Chapter 1 */
+header nav{flex-wrap:wrap;gap:8px clamp(12px,1.55vw,30px);justify-content:center}header .brand{flex-shrink:0;margin-right:16px}
+#colonies{background:radial-gradient(ellipse at top,#273967 0,transparent 68%),#0b112a}
+#colonies>p{max-width:600px;margin:0 auto 32px}
+.shipLog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,38px);max-width:1240px;margin:0 auto 32px;text-align:left}
+.shipLog figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid #9bbaf555;background:linear-gradient(120deg,#1e2d52,#151935)}
+.shipLog img{display:block;width:100%;height:auto}
+.shipLog figcaption{padding:clamp(18px,2.5vw,32px);color:#d9e3ff}
+.shipLog h3{margin:0 0 10px;color:#fff1ce;font-size:clamp(23px,2.3vw,34px)}
+.shipLog strong{color:#fff2db}
+@media(max-width:800px){.shipLog{grid-template-columns:1fr}header .brand{margin:0}}
